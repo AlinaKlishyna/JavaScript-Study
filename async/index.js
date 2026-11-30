@@ -114,15 +114,15 @@ fetch("https://jsonplaceholder.typicode.com/users/3")
     })
     .catch(err => console.log(err)); // сюда попадёт любая ошибка из цепочки выше
 
-    // const response = fetch('https://jsonplaceholder.typicode.com/posts/1');
+// const response = fetch('https://jsonplaceholder.typicode.com/posts/1');
 //   .then(response => response.json())
 //   .then(data => console.log(data));
 async function getPost() {
-   // await "разворачивает" промис — JS подождёт здесь ответ,
-   // но сама страница при этом не блокируется (другой код продолжает работать)
-   const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
-   const data = await response.json(); // ждём, пока тело ответа распарсится в объект
-   console.log(data);
+    // await "разворачивает" промис — JS подождёт здесь ответ,
+    // но сама страница при этом не блокируется (другой код продолжает работать)
+    const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+    const data = await response.json(); // ждём, пока тело ответа распарсится в объект
+    console.log(data);
 }
 
 getPost(); // вызов функции запускает всё, что внутри
@@ -131,7 +131,7 @@ getPost(); // вызов функции запускает всё, что вну
 //   const promise = new Promise((resolve, reject) => {
 //     setTimeout(() => resolve('blog post'), 1000);
 //   });
-  
+
 //   const result = await promise;
 //   console.log(result);
 //   console.log('done');
@@ -140,3 +140,29 @@ getPost(); // вызов функции запускает всё, что вну
 // }
 
 // getBlogPost()
+
+
+
+
+
+// async function runAsync() {
+//   return await Promise.reject(Error('Oops')); 
+// }
+
+// runAsync().catch(error => console.error(error));
+
+async function getGithubUser() {
+    // try/catch — это аналог .then()/.catch() для async/await:
+    // всё, что внутри try, выполняется как обычно,
+    // а если что-то внутри "упадёт" (throw или отклонённый промис) — управление идёт в catch
+    try {
+        const response = await fetch('https://api.github.com/users/laksjdflasjfdlkjadfjk');
+        if (!response.ok) {
+            throw new Error(response.status); // этот throw и поймает catch ниже
+        }
+    } catch (error) {
+        console.log('Could not fetch user, try resetting your connection');
+        console.error(error);
+    }
+}
+getGithubUser(); // имя пользователя специально неверное — чтобы проверить ветку catch
