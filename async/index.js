@@ -166,3 +166,37 @@ async function getGithubUser() {
     }
 }
 getGithubUser(); // имя пользователя специально неверное — чтобы проверить ветку catch
+
+// Challenge: 
+// Rewrite the GET API call from the previous challenge using async-await
+
+
+// Challenge: 
+// fetch('https://jsonplaceholder.typicode.com/users/3')
+//   .then(response => {
+//       if (!response.ok) {
+//         throw new Error(response.status);  
+//       }
+      
+//       return response.json()
+//   })
+//   .then(person => console.log(`${person.name} works for ${person.company.name}`))
+//   .catch(err => console.error(err))
+  
+// то же самое, что фетч-цепочка выше, но переписано через async/await + try/catch
+async function getUser() {
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/users/3');
+    if (!response.ok) {
+      throw new Error(response.status);
+    }
+    const person = await response.json(); // дожидаемся разбора JSON перед тем как читать поля
+    console.log(person);
+  }
+    catch (error) {
+      console.log(error); // сюда попадёт и throw выше, и любая сетевая ошибка
+  }
+
+}
+
+getUser()
