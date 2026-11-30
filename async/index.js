@@ -113,4 +113,30 @@ fetch("https://jsonplaceholder.typicode.com/users/3")
         console.log(`${person.name} works for ${person.company.name}`);
     })
     .catch(err => console.log(err)); // сюда попадёт любая ошибка из цепочки выше
-    
+
+    // const response = fetch('https://jsonplaceholder.typicode.com/posts/1');
+//   .then(response => response.json())
+//   .then(data => console.log(data));
+async function getPost() {
+   // await "разворачивает" промис — JS подождёт здесь ответ,
+   // но сама страница при этом не блокируется (другой код продолжает работать)
+   const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+   const data = await response.json(); // ждём, пока тело ответа распарсится в объект
+   console.log(data);
+}
+
+getPost(); // вызов функции запускает всё, что внутри
+
+// async function getBlogPost() {
+//   const promise = new Promise((resolve, reject) => {
+//     setTimeout(() => resolve('blog post'), 1000);
+//   });
+  
+//   const result = await promise;
+//   console.log(result);
+//   console.log('done');
+//     // .then(value => console.log(value))
+//     // .finally(() => console.log('done'));
+// }
+
+// getBlogPost()
