@@ -22,7 +22,12 @@ if (typeof navigator === 'undefined' || !navigator.geolocation) {
 }
 
 const promise = new Promise((resolve, reject) => {
-    navigator.geolocation.getCurrentPosition(position => resolve(position), reject(error));
+    // второй аргумент — функция (а не вызов reject сразу!),
+    // её браузер вызовет сам, если доступ к геолокации не дали или произошла ошибка
+    navigator.geolocation.getCurrentPosition(
+        position => resolve(position),
+        error => reject(error)
+    );
 });
 
 promise
@@ -49,3 +54,63 @@ promise
 //     .then(value => console.log(value))
 //     .catch(error => console.error(error))
 //     .finally(() => console.log('done'));
+
+
+
+// API - Application Programming Interface: software to communicate with other software
+// API - helpful service
+// REST API
+
+// CRUD 
+// create POST
+// read GET
+// update PUT / PATCH
+// delete DELETE
+
+// http://jsonplaceholder.typicode.com/posts
+// JSON - JavaScript Object Notation
+// fetch(url)
+// jsonplaceholder.typicode.com
+
+// GET /posts/1 - single blog post
+// POST /posts
+const blogPost = { // пока нигде не используется — пригодится, когда дойдём до POST-запроса
+    title: "Cool post",
+    body: "lkajsdflkjasjlfda",
+    userId: 1
+}
+
+fetch('https://jsonplaceholder.typicode.com/posts/1') // было опечатка: "pots" вместо "posts"
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(response.status); // прерываем цепочку, если сервер ответил с ошибкой (не 2xx)
+        }
+        return response.json(); // превращаем ответ сервера в обычный JS-объект
+    })
+    .then(data => console.log(data))
+    .catch(error => console.error(error)) // сюда попадёт и throw выше, и сетевая ошибка
+
+// https://github.com/public-apis/public-apis
+
+
+// Challenge: 
+// The JSON Placeholder API has /users endpoint, 
+// just like the one we saw in the tutorial for /posts
+// Get the user with ID 3 and log their name and company they work for.
+// Handle errors if something does not quite work. 
+
+// Here's the endpoint: https://jsonplaceholder.typicode.com/users/3
+
+fetch("https://jsonplaceholder.typicode.com/users/3")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(response.status);
+        }
+        return response.json(); // response.json() тоже асинхронный — возвращает промис
+    })
+    .then(person => {
+        // person — уже готовый объект пользователя, можно сразу читать поля
+        console.log(`${person.name} works for ${person.company.name}`);
+    })
+    .catch(err => console.log(err)); // сюда попадёт любая ошибка из цепочки выше
+    
